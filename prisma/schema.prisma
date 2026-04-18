@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum PinStatus {
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  PUBLISHED
+  FAILED
+}
+
+enum PostOutcome {
+  SUCCESS
+  FAILED
+  REJECTED
+  SKIPPED
+}
+
+model Product {
+  id            String        @id @default(cuid())
+  asin          String        @unique
+  title         String
+  category      String
+  marketplace   String
+  affiliateLink String
+  imageUrl      String
+  rating        Float?
+  priceText     String?
+  primeEligible Boolean       @default(false)
+  source        String        @default("amazon_rss")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  pins          Pin[]
+  postHistory   PostHistory[]
+}
+
+model Pin {
+  id             String        @id @default(cuid())
+  pinterestPinId String?       @unique
+  graphThreadId  String?
+  boardId        String
+  targetTrend    String?
+  templateName   String?
+  title          String
+  description    String
+  link           String
+  imagePath      String?
+  status         PinStatus     @default(PENDING_APPROVAL)
+  approvedBy     String?
+  approvedAt     DateTime?
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  productId      String?
+  product        Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  postHistory    PostHistory[]
+
+  @@index([createdAt])
+  @@index([boardId, createdAt])
+  @@index([graphThreadId])
+  @@index([targetTrend, createdAt])
+}
+
+model PostHistory {
+  id          String      @id @default(cuid())
+  pinId       String
+  productId   String?
+  boardId     String
+  outcome     PostOutcome
+  statusCode  Int?
+  message     String?
+  attemptedAt DateTime    @default(now())
+  pin         Pin         @relation(fields: [pinId], references: [id], onDelete: Cascade)
+  product     Product?    @relation(fields: [productId], references: [id], onDelete: SetNull)
+}

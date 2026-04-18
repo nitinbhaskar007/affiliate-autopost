@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lifestyle Grid Pin</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1000px;
+        height: 1500px;
+        overflow: hidden;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      }
+
+      .canvas {
+        width: 1000px;
+        height: 1500px;
+        background:
+          linear-gradient(145deg, #10252a 0%, #173f38 44%, #e8e0d4 44%, #f6f0e7 100%);
+        padding: 46px;
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+      }
+
+      .heading {
+        color: #f6f0e7;
+        max-width: 64%;
+      }
+
+      .trend {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .title {
+        margin: 16px 0 0;
+        font-size: 66px;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+      }
+
+      .description {
+        margin: 20px 0 0;
+        max-width: 94%;
+        font-size: 27px;
+        line-height: 1.34;
+        color: rgba(246, 240, 231, 0.92);
+      }
+
+      .media {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+      }
+
+      .hero {
+        border-radius: 34px;
+        background: #ffffff;
+        border: 1px solid rgba(17, 37, 42, 0.15);
+        display: grid;
+        place-items: center;
+        padding: 26px;
+      }
+
+      .hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .right-stack {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .badge-card {
+        border-radius: 30px;
+        background: #f8f3ec;
+        color: #153833;
+        border: 1px solid rgba(17, 37, 42, 0.12);
+        padding: 28px;
+        display: grid;
+        align-content: center;
+        row-gap: 12px;
+      }
+
+      .badge-label {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .badge-value {
+        margin: 0;
+        font-size: 38px;
+        line-height: 1.1;
+        font-weight: 700;
+      }
+
+      .footer {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 18px;
+      }
+
+      .product-title {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.3;
+        color: rgba(17, 37, 42, 0.9);
+      }
+
+      .price {
+        margin: 0;
+        font-size: 54px;
+        line-height: 1;
+        color: #0f2d2a;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="canvas">
+      <header class="heading">
+        <p class="trend">{{TREND_LABEL}}</p>
+        <h1 class="title">{{PIN_TITLE}}</h1>
+        <p class="description">{{PIN_DESCRIPTION}}</p>
+      </header>
+
+      <section class="media">
+        <div class="hero">
+          <img src="{{PRODUCT_IMAGE_URL}}" alt="{{PRODUCT_TITLE}}" />
+        </div>
+        <div class="right-stack">
+          <article class="badge-card">
+            <p class="badge-label">Picked For</p>
+            <p class="badge-value">{{TREND_LABEL}}</p>
+          </article>
+          <article class="badge-card">
+            <p class="badge-label">Current Price</p>
+            <p class="badge-value">{{PRODUCT_PRICE}}</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p class="product-title">{{PRODUCT_TITLE}}</p>
+        <p class="price">{{PRODUCT_PRICE}}</p>
+      </footer>
+    </main>
+  </body>
+</html>

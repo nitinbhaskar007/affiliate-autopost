@@ -1,0 +1,17 @@
+.next
+node_modules
+.env
+.env.local
+.env*.local
+dist
+coverage
+*.log
+prisma/dev.db
+prisma/dev.db-journal
+prisma/graph-checkpoints.db
+prisma/graph-checkpoints.db-shm
+prisma/graph-checkpoints.db-wal
+generated-pins
+tsconfig.tsbuildinfo
+
+.vercel
